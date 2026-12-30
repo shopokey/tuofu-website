@@ -2,4 +2,4 @@
 import Base from '../../layouts/Base.astro';
 const posts=Object.values(import.meta.glob('./*.md',{eager:true})).sort((a,b)=>b.frontmatter.date.localeCompare(a.frontmatter.date));
 ---
-<Base title="塑料原料新闻中心与选材知识" desc="工程塑料原料选材、加工与采购核验文章。"><div class="w page"><h1>新闻中心</h1><div class="grid">{posts.map(p=><a href={p.url.replace(/\/?$/,'/')}><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div></div></Base>
+<Base title="塑料原料新闻中心与选材知识" desc="工程塑料原料选材、加工与采购核验文章。"><div class="w page"><h1>新闻中心</h1><div class="grid">{posts.map(p=><a href={p.url.replace(/\/?$/,'/')}><img src={`/img/news/${p.frontmatter.slug}.webp`} alt="" width="1200" height="630" style="width:100%;height:auto" loading="lazy"/><p><img src={`/icons/${p.frontmatter.slug}.svg`} alt="" width="24" height="24"/> {p.frontmatter.category}</p><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div></div></Base>
