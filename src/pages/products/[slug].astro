@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import {materials} from '../../data/site.js';
+export const getStaticPaths=()=>materials.map(m=>({params:{slug:m.slug},props:{m}}));
+const {m}=Astro.props;
+---
+<Base title={`${m.name} ${m.full}原料供应`} desc={`${m.name} ${m.full}：适用于${m.use}。支持牌号查询与询价。`}><div class="w page"><h1>{m.name} {m.full}</h1>
+<div class="grid"><div><h3>常见应用</h3><p>{m.use}</p></div><div><h3>选材关注</h3><p>{m.focus}</p></div><div><h3>采购提示</h3><p>{m.note}</p></div></div>
+<p>询价时请提供牌号、数量、颜色、用途和期望交期。</p><a class="btn" href={`/contact/?m=${encodeURIComponent(m.name)}`}>询价 {m.name}</a></div></Base>

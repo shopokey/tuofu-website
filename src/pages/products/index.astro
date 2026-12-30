@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+import {materials} from '../../data/site.js';
+---
+<Base title="产品中心"><div class="w page"><h1>产品中心</h1><div class="grid">{materials.map(m=><a href={`/products/${m.slug}/`}><h3>{m.name} {m.full}</h3><p>常见方向：{m.use}</p></a>)}</div></div></Base>
