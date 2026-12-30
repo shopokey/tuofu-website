@@ -1,0 +1,6 @@
+---
+import Base from './Base.astro';
+const {title,description,date}=Astro.props.frontmatter;
+const schema={'@context':'https://schema.org','@type':'Article',headline:title,datePublished:date,author:{'@type':'Organization',name:'东莞市拓富新材料有限公司'}};
+---
+<Base title={title} desc={description} schema={schema}><article class="w page" style="max-width:800px"><p><a href="/">首页</a> › <a href="/news/">新闻中心</a></p><h1>{title}</h1><p><time>{date}</time></p><slot/><p><a class="btn" href="/contact/">咨询牌号与报价</a></p></article></Base>

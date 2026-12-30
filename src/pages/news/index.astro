@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+const posts=Object.values(import.meta.glob('./*.md',{eager:true})).sort((a,b)=>b.frontmatter.date.localeCompare(a.frontmatter.date));
+---
+<Base title="塑料原料新闻中心与选材知识" desc="工程塑料原料选材、加工与采购核验文章。"><div class="w page"><h1>新闻中心</h1><div class="grid">{posts.map(p=><a href={p.url.replace(/\/?$/,'/')}><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div></div></Base>
