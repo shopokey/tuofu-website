@@ -1,16 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import {materials,brands} from '../data/site.js';
+import Inquiry from '../components/Inquiry.astro';
+import {materials,brands,site} from '../data/site.js';
+const slides=[['让每一批原料，都有据可查','专业工程塑料原料供应商'],['从材料性能，到产品更多可能','关注强度、耐热、阻燃与加工表现'],['现货与调货，分别确认','自有仓库，部分牌号有现货']];
 ---
 <Base>
-<section class="hero"><div class="w two"><div><h1>让每一批原料，<br>都有据可查。</h1><p>东莞专业工程塑料原料供应商，面向注塑工厂与工业制造企业，提供牌号查询、选材沟通与供货服务。</p><a class="btn" href="/contact/">提交询价需求</a></div>
-<dl class="tag" aria-label="到货核验项目">{[['品牌','核对原厂标识'],['牌号','核对完整型号'],['批次','保留可追溯记录'],['包装','可提供实拍资料'],['出库','照片及物流记录']].map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></section>
-<div class="w"><h2>主营材料</h2><div class="grid">{materials.map(m=><a href={`/products/${m.slug}/`}><h3>{m.name}</h3><p>{m.full}：{m.use}</p></a>)}</div>
-<h2>品牌资源</h2><p class="brands">{brands.map(b=><span>{b}</span>)}</p>
-<h2>关于拓富</h2><p>自有仓库，部分牌号有现货；国内外品牌资源支持按需询价。我们以真实资料支持采购判断，不以替代料冒充原厂原包，报价与供货状态以实际确认为准。</p></div>
+<section class="hero">{slides.map(([t,d],i)=><div class="slide" style={`animation-delay:${i*6}s`}><img src={`/img/hero${i+1}.webp`} alt="" width="1600" height="640" loading={i?'lazy':'eager'}/><div class="w"><h2>{t}</h2><p>{d}</p><a class="btn" href="#inquiry">立即询价</a></div></div>)}</section>
+<div class="w"><h2>您在找什么材料？</h2><input id="q" type="search" placeholder="输入材料名称，如 POM、尼龙、PC" aria-label="搜索材料">
+<div class="grid cards">{materials.map(m=><a class="card reveal" href={`/products/${m.slug}/`}><img src={`/img/${m.slug}.webp`} alt={`${m.name} 颗粒示意图`} width="640" height="440" loading="lazy"/><h3>{m.name} {m.full}</h3><p>{m.use}</p></a>)}</div>
+<h2>品牌资源</h2><div class="brands reveal">{brands.map(b=><span>{b}</span>)}</div>
+<h2>关于拓富</h2><p class="reveal">{site.name}面向注塑工厂与工业制造企业，提供工程塑料原料供应及牌号查询。自有仓库，部分牌号有现货；不以替代料冒充原厂原包，报价与供货状态以实际确认为准。</p>
+<h2>采购流程</h2><div class="grid">{[['01 需求沟通','材料、牌号、数量与用途'],['02 选材与报价','核对资料、价格与交期'],['03 订单与交付','确认批次包装，跟进物流'],['04 售后跟进','保留记录，反馈使用情况']].map(([t,d])=><div class="reveal"><h3>{t}</h3><p>{d}</p></div>)}</div>
+<h2 id="inquiry">在线询价</h2><Inquiry/></div>
 </Base>
+<script>
+const q=document.querySelector<HTMLInputElement>('#q')!;
+q.oninput=()=>document.querySelectorAll<HTMLElement>('.card').forEach(c=>c.hidden=!c.textContent!.toLowerCase().includes(q.value.trim().toLowerCase()));
+</script>
 <style>
-.hero{background:var(--blue);color:#fff;padding:64px 0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
-.tag{background:#fff;color:var(--ink);margin:0;padding:20px 24px;border-top:14px solid var(--amber)}.tag div{display:flex;gap:24px;border-bottom:1px dashed var(--line);padding:9px 0}.tag dt{font-weight:700}.tag dd{margin:0}
-.brands{display:flex;flex-wrap:wrap;gap:8px}.brands span{background:#fff;border:1px solid var(--line);padding:6px 14px}
+.hero{position:relative;height:440px;overflow:hidden;background:#093040;color:#fff}.slide{position:absolute;inset:0;opacity:0;animation:fade 18s infinite}.slide:first-child{opacity:1}
+.slide img{position:absolute;width:100%;height:100%;object-fit:cover}.slide .w{position:relative;padding-top:100px;text-shadow:0 1px 8px #000}.slide h2{font-size:clamp(28px,4.5vw,48px);margin:0;line-height:1.3}
+@keyframes fade{0%{opacity:0;transform:scale(1)}5%,33%{opacity:1}38%,100%{opacity:0;transform:scale(1.06)}}
+.slide:not(:first-child){visibility:hidden;animation-name:fade,show}.slide{animation-name:fade,show;animation-duration:18s;animation-iteration-count:infinite}
+@keyframes show{0%,38%{visibility:visible}39%,100%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.slide{animation:none}}
+#q{width:100%;max-width:480px;padding:12px;margin-bottom:16px;border:2px solid var(--blue);font:inherit}
+.card{overflow:hidden;transition:transform .25s}.card:hover{transform:translateY(-4px)}.card img{width:100%;height:auto;display:block;margin-bottom:10px}.card[hidden]{display:none}
+.brands{display:flex;flex-wrap:wrap;gap:8px}.brands span{background:#fff;border:1px solid var(--line);padding:10px 18px}
 </style>

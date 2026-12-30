@@ -1,1 +1,4 @@
-{"name":"tuofu-site","compatibility_date":"2026-12-01","assets":{"directory":"./dist","not_found_handling":"404-page"}}
+{"name":"tuofu-site","main":"src/worker.js","compatibility_date":"2026-12-01",
+"assets":{"directory":"./dist","binding":"ASSETS","not_found_handling":"404-page","run_worker_first":["/api/*"]},
+"send_email":[{"name":"MAIL","destination_address":"1970114686@qq.com"}],
+"observability":{"enabled":true}}

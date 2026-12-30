@@ -1,17 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Inquiry from '../components/Inquiry.astro';
 import {site} from '../data/site.js';
 ---
-<Base title="联系询价"><div class="w page"><h1>联系询价</h1>
-<p>联系人：{site.contact}<br>电话：<a href={`tel:${site.tel}`}>{site.tel}</a><br>邮箱：<a href={`mailto:${site.mail}`}>{site.mail}</a><br>地址：{site.addr}</p>
-<h2>整理询价内容</h2><form id="f" data-mail={site.mail}>
-<label>材料 / 牌号<input name="材料牌号" required></label><label>数量<input name="数量"></label><label>用途与要求<textarea name="用途要求" rows="4"></textarea></label><label>您的联系方式<input name="联系方式" required></label>
-<button>生成询价邮件</button> <button type="button" id="c">复制内容</button><p id="s" role="status"></p></form></div></Base>
-<script>
-const f=document.querySelector('#f') as HTMLFormElement,s=document.querySelector('#s')!;
-(f.elements.namedItem('材料牌号') as HTMLInputElement).value=new URLSearchParams(location.search).get('m')||'';
-const text=()=>[...new FormData(f)].map(([k,v])=>`${k}：${v}`).join('\n');
-f.onsubmit=e=>{e.preventDefault();location.href=`mailto:${f.dataset.mail}?subject=${encodeURIComponent('网站询价')}&body=${encodeURIComponent(text())}`;s.textContent='请在打开的邮件软件中点击发送；若没有反应，请复制内容后发给我们。'};
-document.querySelector<HTMLButtonElement>('#c')!.onclick=async()=>{if(!f.reportValidity())return;try{await navigator.clipboard.writeText(text());s.textContent='已复制'}catch{s.textContent=text()}};
-</script>
-<style>form{max-width:520px}label{display:block;margin-bottom:12px}input,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);font:inherit}</style>
+<Base title="联系询价"><div class="w page"><h1>联系询价</h1><p>联系人：{site.contact}<br>电话：<a href={`tel:${site.tel}`}>{site.tel}</a><br>邮箱：{site.mail}<br>地址：{site.addr}</p><Inquiry/></div></Base>
