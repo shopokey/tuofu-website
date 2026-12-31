@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+import brands from '../../data/brands.json';
+---
+<Base title="工程塑料原料品牌资源" desc="BASF、科思创、宝理、塞拉尼斯等工程塑料品牌材料系列与牌号询价。"><div class="w page"><h1>品牌资源</h1><div class="grid">{brands.map(b=><a href={`/brand/${b.slug}/`}><h3>{b.name}</h3><p>{b.mats}</p></a>)}</div><p><small>品牌名称与商标归各权利人所有。本页为选型参考，不代表官方授权代理；供货与现货状态以询价确认为准。</small></p></div></Base>

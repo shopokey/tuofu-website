@@ -1,8 +1,9 @@
 ---
+import brandList from '../data/brands.json';
 import Links from '../components/Links.astro';
 import Base from '../layouts/Base.astro';
 import Inquiry from '../components/Inquiry.astro';
-import {materials,brands,site} from '../data/site.js';
+import {materials,site} from '../data/site.js';
 const slides=[['东莞工程塑料原料供应商','让每一批原料，都有据可查'],['从材料性能，到产品更多可能','关注强度、耐热、阻燃与加工表现'],['现货与调货，分别确认','自有仓库，部分牌号有现货']];
 ---
 <Base>
@@ -10,7 +11,7 @@ const slides=[['东莞工程塑料原料供应商','让每一批原料，都有�
 <div class="w"><h2>您在找什么材料？</h2><input id="q" type="search" placeholder="输入材料名称，如 POM、尼龙、PC" aria-label="搜索材料">
 <div class="grid cards">{materials.map(m=><a class="card reveal" href={`/products/${m.slug}/`}><img src={`/img/${m.slug}.webp`} alt={`${m.name} 颗粒示意图`} width="640" height="440" loading="lazy"/><h3>{m.name} {m.full}</h3><p>{m.use}</p></a>)}</div>
 <Links/>
-<h2>品牌资源</h2><div class="brands reveal">{brands.map(b=><span>{b}</span>)}</div>
+<h2>品牌资源</h2><div class="brands reveal">{brandList.map(b=><a href={`/brand/${b.slug}/`}>{b.name}</a>)}</div>
 <h2>关于拓富</h2><p class="reveal">{site.name}面向注塑工厂与工业制造企业，提供工程塑料原料供应及牌号查询。自有仓库，部分牌号有现货；不以替代料冒充原厂原包，报价与供货状态以实际确认为准。</p>
 <h2>采购流程</h2><div class="grid">{[['01 需求沟通','材料、牌号、数量与用途'],['02 选材与报价','核对资料、价格与交期'],['03 订单与交付','确认批次包装，跟进物流'],['04 售后跟进','保留记录，反馈使用情况']].map(([t,d])=><div class="reveal"><h3>{t}</h3><p>{d}</p></div>)}</div>
 <h2>塑料原料选材资讯</h2><ul><li><a href="/news/pom-homo-vs-copolymer/">POM 均聚与共聚怎么选</a></li><li><a href="/news/pa6-vs-pa66/">PA6 与 PA66 尼龙的区别</a></li><li><a href="/news/resin-batch-check/">塑料原料到货核验方法</a></li></ul>
@@ -29,5 +30,5 @@ q.oninput=()=>document.querySelectorAll<HTMLElement>('.card').forEach(c=>c.hidde
 @media(prefers-reduced-motion:reduce){.slide{animation:none}}
 #q{width:100%;max-width:480px;padding:12px;margin-bottom:16px;border:2px solid var(--blue);font:inherit}
 .card{overflow:hidden;transition:transform .25s}.card:hover{transform:translateY(-4px)}.card img{width:100%;height:auto;display:block;margin-bottom:10px}.card[hidden]{display:none}
-.brands{display:flex;flex-wrap:wrap;gap:8px}.brands span{background:#fff;border:1px solid var(--line);padding:10px 18px}
+.brands{display:flex;flex-wrap:wrap;gap:8px}.brands a{background:#fff;border:1px solid var(--line);padding:10px 18px}
 </style>
