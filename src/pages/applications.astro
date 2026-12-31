@@ -13,5 +13,6 @@ const a=`汽车零部件|内外饰结构件、卡扣、齿轮、支架|耐热、
 运动与日用品|衣架、工具配件、器材部件|韧性、强度、外观与成本
 精密注塑|小型结构件、卡扣、连接件|收缩率、翘曲、成型稳定性
 工业功能件|耐化学、耐高温及耐磨零件|介质浓度、温度、载荷和时间`.split('\n').map(x=>x.split('|'));
+const slugs='automotive electronics consumer-electronics machinery medical food-packaging new-energy appliance office-equipment sports-daily precision-molding functional-parts'.split(' ');
 ---
-<Base title="工程塑料应用领域与选材" desc="汽车、电子电气、家电、机械、医疗、包装与新能源等领域的工程塑料应用与选材关注点。"><div class="w page"><h1>应用领域</h1><p>具体选材需结合法规、认证与试样验证。</p><div class="grid">{a.map(([t,u,f])=><div><h3>{t}</h3><p>{u}</p><p>关注：{f}</p></div>)}</div><Links/></div></Base>
+<Base title="工程塑料应用领域与选材" desc="汽车、电子电气、家电、机械、医疗、包装与新能源等领域的工程塑料应用与选材关注点。"><div class="w page"><h1>应用领域</h1><p>具体选材需结合法规、认证与试样验证。</p><div class="grid">{a.map(([t,u,f],i)=><a href={`/industry/${slugs[i]}/`}><h3>{t}</h3><p>{u}</p><p>关注：{f}</p></a>)}</div><Links/></div></Base>
