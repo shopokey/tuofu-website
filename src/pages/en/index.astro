@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import m from '../../data/en.json';
+import Inquiry from '../../components/Inquiry.astro';
+---
+<Base ><div class="w page"><h1>Engineering Plastic Resin Supplier in Dongguan, China</h1><p>We supply engineering plastics to injection molders and manufacturers. Some grades are in stock in our own warehouse; others are sourced on request. Availability and price are confirmed per inquiry.</p><div class="grid">{m.map(([s,n,u])=><a href={`/en/products/${s}/`}><img src={`/img/${s}.webp`} alt={n} width="640" height="440" loading="lazy" style="width:100%;height:auto"/><h3>{n}</h3><p>{u}</p></a>)}</div><h2>Send an inquiry</h2><Inquiry/></div></Base>

@@ -1,17 +1,32 @@
 ---
 import {site} from '../data/site.js';
-const {title,desc='拓富新材料：POM、PA66、PC、PEEK 等工程塑料原料供应与牌号查询。',noindex=false,schema,image='/img/hero1.webp'}=Astro.props;
-const org={'@context':'https://schema.org','@type':'Organization',name:site.name,url:'https://tuofuxcl.com/',logo:'https://tuofuxcl.com/logo.svg',email:site.mail,telephone:'+86-'+site.tel,address:{'@type':'PostalAddress',addressCountry:'CN',addressRegion:'广东省',addressLocality:'东莞市',streetAddress:'樟木头镇塑金国际'}};
-const nav=[['/','首页'],['/products/','产品中心'],['/applications/','应用领域'],['/brand/','品牌资源'],['/quality/','品质与交付'],['/news/','新闻中心'],['/contact/','联系询价']];
-const full=title?`${title}｜拓富新材料`:'东莞工程塑料原料供应商_POM/PA66/PC/PEEK｜拓富新材料';
+const path=Astro.url.pathname,en=path.startsWith('/en/');
+const {title,desc=en?'Engineering plastic resin supply in Dongguan: POM, PA66, PC, PEEK and more.':'拓富新材料：POM、PA66、PC、PEEK 等工程塑料原料供应与牌号查询。',noindex=false,schema,image='/img/hero1.webp'}=Astro.props;
+const name=en?'Tuofu Material':'拓富新材料';
+const full=title?`${title}｜${name}`:en?'Engineering Plastic Resin Supplier in Dongguan | Tuofu Material':'东莞工程塑料原料供应商_POM/PA66/PC/PEEK｜拓富新材料';
+const nav=en?[['/en/','Home'],['/en/products/','Products'],['/en/applications/','Applications'],['/en/quality/','Quality'],['/en/contact/','Contact']]:[['/','首页'],['/products/','产品中心'],['/applications/','应用领域'],['/brand/','品牌资源'],['/quality/','品质与交付'],['/news/','新闻中心'],['/contact/','联系询价']];
+const map={products:['产品中心','/products/'],category:['产品中心','/products/'],feature:['产品中心','/products/'],industry:['应用领域','/applications/'],applications:['应用领域','/applications/'],brand:['品牌资源','/brand/'],news:['新闻中心','/news/'],quality:['品质与交付','/quality/'],contact:['联系询价','/contact/']};
+const enMap={products:['Products','/en/products/'],applications:['Applications','/en/applications/'],quality:['Quality','/en/quality/'],contact:['Contact','/en/contact/']};
+const seg=path.split('/').filter(Boolean).slice(en?1:0);
+const crumbs=[[en?'Home':'首页',en?'/en/':'/']];
+const sec=(en?enMap:map)[seg[0]];
+if(sec){crumbs.push(sec);if(seg.length>1||['category','industry','feature'].includes(seg[0]))crumbs.push([title.split(/[_：|]/)[0],path])}
+const org={'@context':'https://schema.org','@type':'Organization',name:site.name,url:'https://tuofuxcl.com/',logo:'https://tuofuxcl.com/logo.svg',email:site.mail,telephone:'+86-'+site.tel};
+const bc={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:'https://tuofuxcl.com'+u}))};
+const zhPath=en?path.slice(3):path,pair=/^\/($|(products|applications|quality|contact)\/)/.test(zhPath)&&!zhPath.startsWith('/404');
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{noindex&&<meta name="robots" content="noindex"/>}<meta property="og:type" content="website"><meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:url" content={new URL(Astro.url.pathname,Astro.site)}><meta property="og:image" content={new URL(image,Astro.site)}><script type="application/ld+json" is:inline set:html={JSON.stringify(schema?[org,schema]:org)}></script><link rel="icon" href="/logo.svg"><title>{full}</title><meta name="description" content={desc}><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}></head>
-<body><div class="top"><div class="w">工程塑料原料供应 · 采购咨询 <a href="tel:13798825557">13798825557</a></div></div><header><div class="w bar"><a class="logo" href="/"><img src="/logo.svg" alt="" width="44" height="44"><span>拓富新材料<small>TUOFU MATERIAL</small></span></a>
-<nav>{nav.map(([h,t])=><a href={h} aria-current={(h==='/'?Astro.url.pathname==='/':Astro.url.pathname.startsWith(h))?'page':undefined}>{t}</a>)}</nav></div></header>
-<main><slot/></main>
-<footer><div class="w"><p><b>{site.name}</b><br>{site.addr}<br>{site.contact} <a href={`tel:${site.tel}`}>{site.tel}</a> <a href={`mailto:${site.mail}`}>{site.mail}</a></p><p>品牌名称与商标归各权利人所有，展示不代表官方授权代理。</p><p>© {new Date().getFullYear()} {site.name} 版权所有 ｜ 技术支持：<a href="https://www.jxroll.com/" target="_blank" rel="noopener">JXRoll</a></p></div></footer>
-<a class="call" href={`tel:${site.tel}`}>电话询价</a><script>
+<!doctype html><html lang={en?'en':'zh-CN'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full}</title><meta name="description" content={desc}><link rel="canonical" href={new URL(path,Astro.site)}>
+{pair&&<><link rel="alternate" hreflang="zh-CN" href={new URL(zhPath,Astro.site)}/><link rel="alternate" hreflang="en" href={new URL('/en'+zhPath,Astro.site)}/></>}
+{noindex&&<meta name="robots" content="noindex"/>}<meta property="og:type" content="website"><meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:url" content={new URL(path,Astro.site)}><meta property="og:image" content={new URL(image,Astro.site)}>
+<script type="application/ld+json" is:inline set:html={JSON.stringify([org,...(crumbs.length>1?[bc]:[]),...(schema?[schema]:[])])}></script><link rel="icon" href="/logo.svg"></head>
+<body><div class="top"><div class="w">{en?'Engineering plastics · Sales':'工程塑料原料供应 · 采购咨询'} <a href={`tel:+86${site.tel}`}>+86 {site.tel}</a> · <a href={en?(pair?zhPath:'/'):(pair?'/en'+path:'/en/')}>{en?'中文':'English'}</a></div></div>
+<header><div class="w bar"><a class="logo" href={nav[0][0]}><img src="/logo.svg" alt="" width="44" height="44"><span>{name}<small>TUOFU MATERIAL</small></span></a>
+<nav>{nav.map(([h,t],i)=><a href={h} aria-current={(i?path.startsWith(h):path===h)?'page':undefined}>{t}</a>)}</nav></div></header>
+<main>{crumbs.length>1&&<nav class="w crumbs" aria-label="breadcrumb">{crumbs.map(([n,u],i)=>i<crumbs.length-1?<><a href={u}>{n}</a> › </>:<span aria-current="page">{n}</span>)}</nav>}<slot/></main>
+<footer><div class="w"><p><b>{en?'Dongguan Tuofu New Material Co., Ltd.':site.name}</b><br>{en?'Sujin International, Zhangmutou Town, Dongguan, China':site.addr}<br><a href={`tel:+86${site.tel}`}>+86 {site.tel}</a> <a href={`mailto:${site.mail}`}>{site.mail}</a></p><p>{en?'Brand names belong to their owners; listing does not imply authorized distribution.':'品牌名称与商标归各权利人所有，展示不代表官方授权代理。'}</p><p>© {new Date().getFullYear()} {en?'Tuofu Material. All rights reserved. | Technical support: ':site.name+' 版权所有 ｜ 技术支持：'}<a href="https://www.jxroll.com/" target="_blank" rel="noopener">JXRoll</a></p></div></footer>
+<a class="call" href={`tel:+86${site.tel}`}>{en?'Call us':'电话询价'}</a>
+<script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const o=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:500,easing:'ease-out'});o.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(e=>o.observe(e))}
 </script></body></html>
 <style is:global>
@@ -29,4 +44,7 @@ a.btn,button{display:inline-block;background:var(--amber);color:var(--ink);borde
 footer{background:var(--ink);color:#d5e0e3;margin-top:72px;padding:24px 0 72px}footer a{color:#fff;margin-right:12px}
 .call{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px;background:var(--amber);color:var(--ink);font-weight:700;text-decoration:none}
 @media(min-width:700px){.call{display:none}footer{padding-bottom:24px}}
+.crumbs{padding-top:12px;font-size:14px}
+img{max-width:100%}body{overflow-wrap:anywhere}
+@media(max-width:700px){header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;gap:18px;padding-bottom:4px}.inq{grid-template-columns:1fr!important}h1{font-size:28px!important}.page{padding-top:16px}}
 </style>

@@ -4,7 +4,7 @@ import brands from '../../data/brands.json';
 export const getStaticPaths=()=>brands.map(b=>({params:{slug:b.slug},props:{b}}));
 const {b}=Astro.props;
 ---
-<Base title={`${b.name}塑料原料_${b.mats}牌号询价`} desc={`${b.name}${b.mats}材料系列、应用与选型核验要点，支持按牌号询价。`}><div class="w page"><p><a href="/">首页</a> › <a href="/brand/">品牌资源</a> › {b.name}</p><h1>{b.name}塑料原料</h1><p>{b.intro}</p>
+<Base title={`${b.name}塑料原料_${b.mats}牌号询价`} desc={`${b.name}${b.mats}材料系列、应用与选型核验要点，支持按牌号询价。`}><div class="w page"><h1>{b.name}塑料原料</h1><p>{b.intro}</p>
 <h2>主要材料系列与应用</h2><div class="grid">{b.lines.map(([n,m,u])=><div><h3>{n}</h3><p>材料：{m}</p><p>常见应用：{u}</p></div>)}</div>
 <h2>选型要点</h2><p>{b.tip}</p><h2>到货核验</h2><p>核对品牌、完整牌号、颜色代码、批次号和包装封口。TDS 是典型值，需要批次检验报告请在下单前确认。详见<a href="/news/resin-batch-check/">原料验收方法</a>。</p>
 <h2>{b.q}</h2><p>{b.a}</p><h2>询价需要提供</h2><p>完整牌号、颜色、数量、用途和期望交期。</p><a class="btn" href={`/contact/?m=${encodeURIComponent(b.name)}`}>询价 {b.name}</a><p><small>品牌名称与商标归各权利人所有。本页为选型参考，不代表官方授权代理；供货与现货状态以询价确认为准。</small></p></div></Base>

@@ -1,0 +1,5 @@
+---
+import Base from '../../../layouts/Base.astro';
+import m from '../../../data/en.json';
+---
+<Base title="Engineering Plastic Raw Materials" desc="POM, nylon, PC, PEEK, PETG, ABS and specialty resins. Send us your grade for a quote."><div class="w page"><h1>Engineering Plastic Resins</h1><div class="grid">{m.map(([s,n,u])=><a href={`/en/products/${s}/`}><img src={`/img/${s}.webp`} alt={n} width="640" height="440" loading="lazy" style="width:100%;height:auto"/><h3>{n}</h3><p>{u}</p></a>)}</div></div></Base>

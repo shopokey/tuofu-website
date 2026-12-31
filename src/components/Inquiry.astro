@@ -1,13 +1,17 @@
+---
+const en=Astro.url.pathname.startsWith('/en/');
+const t=en?['Name','Phone / WhatsApp / Email *','Material / grade *','Quantity','Application and requirements','Send inquiry']:['您的称呼','手机 / 微信 / 邮箱 *','材料 / 牌号 *','数量','用途与要求','提交询价'];
+---
 <form class="inq" action="/api/inquiry" method="post">
-<input name="称呼" placeholder="您的称呼" aria-label="称呼"><input name="联系方式" placeholder="手机 / 微信 / 邮箱 *" aria-label="联系方式" required>
-<input name="材料牌号" placeholder="材料 / 牌号 *" aria-label="材料牌号" required><input name="数量" placeholder="数量" aria-label="数量">
-<textarea name="用途要求" rows="4" placeholder="用途与要求" aria-label="用途要求"></textarea>
+<input name="称呼" placeholder={t[0]} aria-label="称呼"><input name="联系方式" placeholder={t[1]} aria-label="联系方式" required>
+<input name="材料牌号" placeholder={t[2]} aria-label="材料牌号" required><input name="数量" placeholder={t[3]} aria-label="数量">
+<textarea name="用途要求" rows="4" placeholder={t[4]} aria-label="用途要求"></textarea>
 <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button>提交询价</button><p role="status"></p></form>
+<button>{t[5]}</button><p role="status"></p></form>
 <script>
 for(const f of document.querySelectorAll<HTMLFormElement>('.inq')){
 const m=new URLSearchParams(location.search).get('m');if(m)(f.elements.namedItem('材料牌号') as HTMLInputElement).value=m;
-f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button')!,s=f.querySelector('p')!;b.disabled=true;s.textContent='正在发送…';
-try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;f.reset();s.textContent='已提交，我们会尽快联系您。'}catch{s.textContent='发送失败，请直接拨打 13798825557。'}b.disabled=false}}
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button')!,s=f.querySelector('p')!;b.disabled=true;const en=document.documentElement.lang==='en';s.textContent=en?'Sending…':'正在发送…';
+try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;f.reset();s.textContent=en?'Sent. We will contact you soon.':'已提交，我们会尽快联系您。'}catch{s.textContent=en?'Failed. Please call +86 13798825557.':'发送失败，请直接拨打 13798825557。'}b.disabled=false}}
 </script>
 <style>.inq{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}input,textarea{width:100%;min-width:0;padding:11px;border:1px solid var(--line);font:inherit}textarea,p{grid-column:1/-1;margin:0}button{justify-self:start}.hp{position:absolute;left:-9999px}</style>

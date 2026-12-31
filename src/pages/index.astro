@@ -7,7 +7,7 @@ import {materials,site} from '../data/site.js';
 const slides=[['东莞工程塑料原料供应商','让每一批原料，都有据可查'],['从材料性能，到产品更多可能','关注强度、耐热、阻燃与加工表现'],['现货与调货，分别确认','自有仓库，部分牌号有现货']];
 ---
 <Base>
-<section class="hero">{slides.map(([t,d],i)=><div class="slide" style={`animation-delay:${i*6}s`}><img src={`/img/hero${i+1}.webp`} alt="" width="1600" height="640" loading={i?'lazy':'eager'}/><div class="w">{i?<h2>{t}</h2>:<h1>{t}</h1>}<p>{d}</p><a class="btn" href="#inquiry">立即询价</a></div></div>)}</section>
+<section class="hero">{slides.map(([t,d],i)=><div class="slide" style={`animation-delay:${i*6-1.5}s`}><img src={`/img/hero${i+1}.webp`} alt="" width="1600" height="640" loading={i?'lazy':'eager'}/><div class="w">{i?<h2>{t}</h2>:<h1>{t}</h1>}<p>{d}</p><a class="btn" href="#inquiry">立即询价</a></div></div>)}</section>
 <div class="w"><h2>您在找什么材料？</h2><input id="q" type="search" placeholder="输入材料名称，如 POM、尼龙、PC" aria-label="搜索材料">
 <div class="grid cards">{materials.map(m=><a class="card reveal" href={`/products/${m.slug}/`}><img src={`/img/${m.slug}.webp`} alt={`${m.name} 颗粒示意图`} width="640" height="440" loading="lazy"/><h3>{m.name} {m.full}</h3><p>{m.use}</p></a>)}</div>
 <Links/>
