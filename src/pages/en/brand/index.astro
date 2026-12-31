@@ -1,0 +1,5 @@
+---
+import Base from '../../../layouts/Base.astro';
+import brands from '../../../data/en-brands.json';
+---
+<Base title="Resin Brands" desc="Engineering plastic brands and material families."><div class="w page"><h1>Brands</h1><div class="grid">{brands.map(b=><a href={`/en/brand/${b.slug}/`}><h3>{b.name}</h3><p>{b.intro}</p></a>)}</div><p><small>Brand names belong to their owners. This page is a selection reference and does not imply authorized distribution or stock.</small></p></div></Base>
