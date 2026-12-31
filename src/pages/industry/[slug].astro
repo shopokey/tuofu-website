@@ -1,0 +1,6 @@
+---
+import Topic from '../../layouts/Topic.astro';
+import pages from '../../data/pages.json';
+export const getStaticPaths=()=>pages.filter(p=>p.kind==='industry').map(p=>({params:{slug:p.slug},props:{p}}));
+---
+<Topic p={Astro.props.p}/>

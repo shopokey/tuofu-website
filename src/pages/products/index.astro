@@ -1,5 +1,6 @@
 ---
+import Links from '../../components/Links.astro';
 import Base from '../../layouts/Base.astro';
 import {materials} from '../../data/site.js';
 ---
-<Base title="工程塑料原料产品中心：POM、尼龙、PC、PEEK" desc="拓富新材料产品中心：POM、PA6/PA66、PC、PEEK、PETG、ABS、PBT、PPS、LCP、TPU 等工程塑料原料，支持牌号查询与询价。"><div class="w page"><h1>工程塑料原料产品中心</h1><div class="grid">{materials.map(m=><a href={`/products/${m.slug}/`}><h3>{m.name} {m.full}</h3><p>常见方向：{m.use}</p></a>)}</div></div></Base>
+<Base title="工程塑料原料产品中心：POM、尼龙、PC、PEEK" desc="拓富新材料产品中心：POM、PA6/PA66、PC、PEEK、PETG、ABS、PBT、PPS、LCP、TPU 等工程塑料原料，支持牌号查询与询价。"><div class="w page"><h1>工程塑料原料产品中心</h1><div class="grid">{materials.map(m=><a href={`/products/${m.slug}/`}><h3>{m.name} {m.full}</h3><p>常见方向：{m.use}</p></a>)}</div><Links/></div></Base>

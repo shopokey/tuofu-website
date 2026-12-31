@@ -1,0 +1,4 @@
+---
+import pages from '../data/pages.json';
+---
+{[['category','按材料分类'],['industry','按行业选材'],['feature','按性能需求']].map(([k,t])=><><h2>{t}</h2><div class="grid">{pages.filter(p=>p.kind===k).map(p=><a href={`/${k}/${p.slug}/`}><h3>{p.h}</h3><p>{p.d}</p></a>)}</div></>)}

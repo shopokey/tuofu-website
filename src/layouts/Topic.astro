@@ -1,0 +1,8 @@
+---
+import Base from './Base.astro';
+import {materials} from '../data/site.js';
+const {p}=Astro.props;
+const by=s=>materials.find(m=>m.slug===s);
+---
+<Base title={p.h} desc={p.d}><div class="w page"><h1>{p.h}</h1><p>{p.intro}</p><h2>典型部件与材料</h2><div class="grid">{p.rows.map(([part,s,pt])=><a href={`/products/${s}/`}><h3>{part}</h3><p>推荐评估：{by(s).name}</p><p>关注：{pt}</p></a>)}</div>
+<h2>选型建议</h2><p>{p.tip}</p><p>以上为初步筛选方向，最终以原厂资料和试样验证为准。</p><h2>询价需要提供</h2><p>零件名称与用途、工作环境、现用牌号、颜色、数量和交期。</p><a class="btn" href="/contact/">提交选材需求</a></div></Base>

@@ -1,4 +1,5 @@
 ---
+import Links from '../components/Links.astro';
 import Base from '../layouts/Base.astro';
 const a=`汽车零部件|内外饰结构件、卡扣、齿轮、支架|耐热、耐候、耐疲劳与尺寸稳定
 电子电气|连接器、开关插座、绝缘支架|阻燃、耐电痕、绝缘及耐热
@@ -13,4 +14,4 @@ const a=`汽车零部件|内外饰结构件、卡扣、齿轮、支架|耐热、
 精密注塑|小型结构件、卡扣、连接件|收缩率、翘曲、成型稳定性
 工业功能件|耐化学、耐高温及耐磨零件|介质浓度、温度、载荷和时间`.split('\n').map(x=>x.split('|'));
 ---
-<Base title="工程塑料应用领域与选材" desc="汽车、电子电气、家电、机械、医疗、包装与新能源等领域的工程塑料应用与选材关注点。"><div class="w page"><h1>应用领域</h1><p>具体选材需结合法规、认证与试样验证。</p><div class="grid">{a.map(([t,u,f])=><div><h3>{t}</h3><p>{u}</p><p>关注：{f}</p></div>)}</div></div></Base>
+<Base title="工程塑料应用领域与选材" desc="汽车、电子电气、家电、机械、医疗、包装与新能源等领域的工程塑料应用与选材关注点。"><div class="w page"><h1>应用领域</h1><p>具体选材需结合法规、认证与试样验证。</p><div class="grid">{a.map(([t,u,f])=><div><h3>{t}</h3><p>{u}</p><p>关注：{f}</p></div>)}</div><Links/></div></Base>

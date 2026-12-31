@@ -1,4 +1,6 @@
 ---
+import detail from '../../data/detail.json';
+import pages from '../../data/pages.json';
 import Base from '../../layouts/Base.astro';
 import {materials} from '../../data/site.js';
 export const getStaticPaths=()=>materials.map(m=>({params:{slug:m.slug},props:{m}}));
@@ -8,4 +10,4 @@ const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListE
 ---
 <Base schema={crumbs} title={`${m.name}塑料原料_${m.full}牌号询价`} desc={`${m.name} ${m.full}：适用于${m.use}。支持牌号查询与询价。`}><div class="w page"><p><a href="/">首页</a> › <a href="/products/">产品中心</a> › {m.name}</p><h1>{m.name} {m.full}原料</h1><p>{intro[m.slug]}</p><img src={`/img/${m.slug}.webp`} alt={`${m.name} 颗粒示意图`} width="640" height="440" style="max-width:100%;height:auto"/>
 <div class="grid"><div><h3>常见应用</h3><p>{m.use}</p></div><div><h3>选材关注</h3><p>{m.focus}</p></div><div><h3>采购提示</h3><p>{m.note}</p></div></div>
-<p>询价时请提供牌号、数量、颜色、用途和期望交期。</p><a class="btn" href={`/contact/?m=${encodeURIComponent(m.name)}`}>询价 {m.name}</a></div></Base>
+<h2>性能特点</h2><p>{detail[m.slug][0]}</p><h2>常见牌号类型</h2><p>{detail[m.slug][1]}具体供货以询价确认为准。</p><h2>加工要点</h2><p>{detail[m.slug][2]}最终参数以原厂资料为准。</p><h2>常见问题</h2><h3>{detail[m.slug][3]}</h3><p>{detail[m.slug][4]}</p><h2>相关方案</h2><ul>{pages.filter(p=>p.rows.some(r=>r[1]===m.slug)).map(p=><li><a href={`/${p.kind}/${p.slug}/`}>{p.h}</a></li>)}</ul><p>询价时请提供牌号、数量、颜色、用途和期望交期。</p><a class="btn" href={`/contact/?m=${encodeURIComponent(m.name)}`}>询价 {m.name}</a></div></Base>
