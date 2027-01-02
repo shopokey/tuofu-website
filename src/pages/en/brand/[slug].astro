@@ -1,7 +1,9 @@
 ---
+import extra from '../../../data/en-brand-extra.json';
 import Base from '../../../layouts/Base.astro';
 import brands from '../../../data/en-brands.json';
 export const getStaticPaths=()=>brands.map(b=>({params:{slug:b.slug},props:{b}}));
 const {b}=Astro.props;
+const [tip,q,a]=extra[b.slug];
 ---
-<Base title={`${b.name} Resin Grades`} desc={`${b.name} material families and applications. Request a grade quote.`}><div class="w page"><h1>{b.name} Resins</h1><p>{b.intro}</p><h2>Material families</h2><div class="grid">{b.lines.map(([n,m,u])=><div><h3>{n}</h3><p>{m}</p><p>Uses: {u}</p></div>)}</div><h2>Request a quote</h2><p>Send the full grade, color, quantity, application and delivery date.</p><a class="btn" href="/en/contact/">Send inquiry</a><p><small>Brand names belong to their owners. This page is a selection reference and does not imply authorized distribution or stock.</small></p></div></Base>
+<Base title={`${b.name} Resin Grades`} desc={`${b.name} material families and applications. Request a grade quote.`}><div class="w page"><h1>{b.name} Resins</h1><p>{b.intro}</p><h2>Material families</h2><div class="grid">{b.lines.map(([n,m,u])=><div><h3>{n}</h3><p>{m}</p><p>Uses: {u}</p></div>)}</div><h2>Selection tips</h2><p>{tip}</p><h2>Incoming inspection</h2><p>Check brand, full grade, color code, batch and seals. A data sheet shows typical values; ask for a batch certificate before ordering if required.</p><h2>{q}</h2><p>{a}</p><h2>Request a quote</h2><p>Send the full grade, color, quantity, application and delivery date.</p><a class="btn" href="/en/contact/">Send inquiry</a><p><small>Brand names belong to their owners. This page is a selection reference and does not imply authorized distribution or stock.</small></p></div></Base>

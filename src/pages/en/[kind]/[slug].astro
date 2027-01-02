@@ -1,7 +1,9 @@
 ---
+import deep from '../../../data/en-deep.json';
 import Base from '../../../layouts/Base.astro';
 import pages from '../../../data/en-pages.json';
 export const getStaticPaths=()=>pages.map(p=>({params:{kind:p.kind,slug:p.slug},props:{p}}));
 const {p}=Astro.props;
+const d=deep[p.slug];
 ---
-<Base title={p.h} desc={p.intro}><div class="w page"><h1>{p.h}</h1><p>{p.intro}</p><h2>Typical parts and materials</h2><div class="grid">{p.rows.map(([part,point,m])=><a href={`/en/products/${m}/`}><h3>{part}</h3><p>Check: {point}</p><p>See {m==='pa'?'Nylon':m==='high-performance'?'PBT / PPS / PPA / LCP':m==='elastomer'?'TPU / TPEE / COC':m.toUpperCase()}</p></a>)}</div><h2>Selection advice</h2><p>{p.tip}</p><p>Verify with manufacturer data and sample testing.</p><h2>Request a quote</h2><p>Send the full grade, color, quantity, application and delivery date.</p><a class="btn" href="/en/contact/">Send inquiry</a></div></Base>
+<Base title={p.h} desc={p.intro}><div class="w page"><h1>{p.h}</h1><p>{p.intro}</p><h2>Typical parts and materials</h2><div class="grid">{p.rows.map(([part,point,m])=><a href={`/en/products/${m}/`}><h3>{part}</h3><p>Check: {point}</p><p>See {m==='pa'?'Nylon':m==='high-performance'?'PBT / PPS / PPA / LCP':m==='elastomer'?'TPU / TPEE / COC':m.toUpperCase()}</p></a>)}</div>{d&&<><h2>Working conditions</h2><p>{d[0]}</p><h2>Problems, causes and fixes</h2><div class="grid">{d[1].split('/').map(r=>r.split(';')).map(([q,c,f])=><div><h3>{q}</h3><p>Likely cause: {c}</p><p>Fix: {f}</p></div>)}</div><h2>Validation</h2><p>{d[2]}</p><h2>{d[3]}</h2><p>{d[4]}</p></>}<h2>Selection advice</h2><p>{p.tip}</p><p>Verify with manufacturer data and sample testing.</p><h2>Request a quote</h2><p>Send the full grade, color, quantity, application and delivery date.</p><a class="btn" href="/en/contact/">Send inquiry</a></div></Base>
