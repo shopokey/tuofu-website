@@ -1,8 +1,9 @@
 ---
 import Base from './Base.astro';
 const {title,description,date,slug,category}=Astro.props.frontmatter;
+const en=Astro.url.pathname.startsWith('/en/');
 const image=`/img/news/${slug}.webp`;
-const schema={'@context':'https://schema.org','@type':'Article',headline:title,datePublished:date,image:'https://tuofuxcl.com'+image,author:{'@type':'Organization',name:'东莞市拓富新材料有限公司'}};
+const schema={'@context':'https://schema.org','@type':'Article',headline:title,datePublished:date,image:'https://tuofuxcl.com'+image,author:{'@type':'Organization',name:'Tuofu Material'}};
 ---
-<Base title={title} desc={description} schema={schema} image={image}><article class="w page" style="max-width:800px"><p class="meta"><img src={`/icons/${slug}.svg`} alt="" width="28" height="28"/>{category} · <time>{date}</time></p><h1 style="font-size:clamp(26px,4vw,38px)">{title}</h1><img src={image} alt={title} width="1200" height="630" style="width:100%;height:auto"/><slot/><p><a class="btn" href="/contact/">咨询牌号与报价</a></p></article></Base>
+<Base title={title} desc={description} schema={schema} image={image}><article class="w page" style="max-width:800px"><p class="meta"><img src={`/icons/${slug}.svg`} alt="" width="28" height="28"/>{category} · <time>{date}</time></p><h1 style="font-size:clamp(26px,4vw,38px)">{title}</h1><img src={image} alt={title} width="1200" height="630" style="width:100%;height:auto"/><slot/><p><a class="btn" href={en?'/en/contact/':'/contact/'}>{en?'Ask for a quote':'咨询牌号与报价'}</a></p></article></Base>
 <style is:global>.meta{display:flex;align-items:center;gap:8px}article h2{margin-top:36px}article table{display:block;overflow-x:auto;border-collapse:collapse}article th,article td{border:1px solid var(--line);padding:8px 14px;background:#fff;text-align:left}</style>

@@ -1,0 +1,5 @@
+---
+import Base from '../../../layouts/Base.astro';
+const posts=Object.values(import.meta.glob('./*.md',{eager:true}));
+---
+<Base title="Resin News and Guides" desc="Material selection and purchasing guides for engineering plastics."><div class="w page"><h1>News and Guides</h1><div class="grid">{posts.map(p=><a href={`/en/news/${p.frontmatter.slug}/`}><img src={`/img/news/${p.frontmatter.slug}.webp`} alt="" width="1200" height="630" style="width:100%;height:auto"/><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div></div></Base>

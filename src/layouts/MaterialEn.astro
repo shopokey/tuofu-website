@@ -1,0 +1,6 @@
+---
+import Base from './Base.astro';
+const {title,h1,description,code}=Astro.props.frontmatter;
+---
+<Base title={title} desc={description}><article class="w page" style="max-width:860px"><h1>{h1}</h1><slot/><h2>Request a quote</h2><p>Send grade or property needs, color, quantity and application. Figures are general references; verify with the grade data sheet.</p><a class="btn" href={`/en/contact/?m=${code}`}>Ask about {code}</a></article></Base>
+<style is:global>article table{display:block;overflow-x:auto;border-collapse:collapse}article th,article td{border:1px solid var(--line);padding:8px 14px;background:#fff;text-align:left}</style>

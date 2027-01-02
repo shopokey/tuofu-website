@@ -2,5 +2,5 @@
 import Base from './Base.astro';
 const {title,h1,description,code}=Astro.props.frontmatter;
 ---
-<Base title={title} desc={description} solo><article class="w page" style="max-width:860px"><h1>{h1}</h1><slot/><p><a class="btn" href={`/contact/?m=${code}`}>询价 {code}</a></p></article></Base>
+<Base title={title} desc={description}><article class="w page" style="max-width:860px"><h1>{h1}</h1><slot/><p><a class="btn" href={`/contact/?m=${code}`}>询价 {code}</a></p></article></Base>
 <style is:global>article h2{margin-top:36px}article table{display:block;overflow-x:auto;border-collapse:collapse}article th,article td{border:1px solid var(--line);padding:8px 14px;background:#fff;text-align:left}</style>

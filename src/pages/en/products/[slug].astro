@@ -1,7 +1,8 @@
 ---
+import detail from '../../../data/en-detail.json';
 import Base from '../../../layouts/Base.astro';
 import m from '../../../data/en.json';
 export const getStaticPaths=()=>m.map(r=>({params:{slug:r[0]},props:{r}}));
 const [s,n,u,f]=Astro.props.r;
 ---
-<Base title={`${n} Resin Supplier`} desc={`${n} resin for ${u.toLowerCase()}. Request a grade quote.`}><div class="w page"><h1>{n} Resin Supply</h1><img src={`/img/${s}.webp`} alt={`${n} pellets illustration`} width="640" height="440"/><h2>Typical applications</h2><p>{u}</p><h2>Selection points</h2><p>{f}</p><h2>How to request a quote</h2><p>Send the brand, full grade, color, quantity, application and target delivery date. Please verify properties against the manufacturer’s data sheet and test samples before production.</p><a class="btn" href={`/en/contact/?m=${encodeURIComponent(n)}`}>Request a quote</a></div></Base>
+<Base title={`${n} Resin Supplier`} desc={`${n} resin for ${u.toLowerCase()}. Request a grade quote.`}><div class="w page"><h1>{n} Resin Supply</h1><img src={`/img/${s}.webp`} alt={`${n} pellets illustration`} width="640" height="440"/><h2>Typical applications</h2><p>{u}</p><h2>Selection points</h2><p>{f}</p><h2>Properties</h2><p>{detail[s][0]}</p><h2>Grade types</h2><p>{detail[s][1]}</p><h2>Processing</h2><p>{detail[s][2]}</p><h2>{detail[s][3]}</h2><p>{detail[s][4]}</p>{({pa:['PA6','PA66'],'high-performance':['PBT','PPS','PPA','LCP'],elastomer:['TPU','TPEE','COC']}[s]||[]).map(k=><a class="btn" style="margin:0 8px 8px 0" href={`/en/products/${k.toLowerCase()}/`}>{k} details</a>)}<h2>How to request a quote</h2><p>Send the brand, full grade, color, quantity, application and target delivery date. Please verify properties against the manufacturer’s data sheet and test samples before production.</p><a class="btn" href={`/en/contact/?m=${encodeURIComponent(n)}`}>Request a quote</a></div></Base>

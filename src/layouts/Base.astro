@@ -4,16 +4,16 @@ const path=Astro.url.pathname,en=path.startsWith('/en/');
 const {title,desc=en?'Engineering plastic resin supply in Dongguan: POM, PA66, PC, PEEK and more.':'拓富新材料：POM、PA66、PC、PEEK 等工程塑料原料供应与牌号查询。',noindex=false,schema,image='/img/hero1.webp',solo=false}=Astro.props;
 const name=en?'Tuofu Material':'拓富新材料';
 const full=title?`${title}｜${name}`:en?'Engineering Plastic Resin Supplier in Dongguan | Tuofu Material':'东莞工程塑料原料供应商_POM/PA66/PC/PEEK｜拓富新材料';
-const nav=en?[['/en/','Home'],['/en/products/','Products'],['/en/applications/','Applications'],['/en/brand/','Brands'],['/en/quality/','Quality'],['/en/contact/','Contact']]:[['/','首页'],['/products/','产品中心'],['/applications/','应用领域'],['/brand/','品牌资源'],['/quality/','品质与交付'],['/news/','新闻中心'],['/contact/','联系询价']];
+const nav=en?[['/en/','Home'],['/en/products/','Products'],['/en/applications/','Applications'],['/en/brand/','Brands'],['/en/quality/','Quality'],['/en/news/','News'],['/en/contact/','Contact']]:[['/','首页'],['/products/','产品中心'],['/applications/','应用领域'],['/brand/','品牌资源'],['/quality/','品质与交付'],['/news/','新闻中心'],['/contact/','联系询价']];
 const map={products:['产品中心','/products/'],category:['产品中心','/products/'],feature:['产品中心','/products/'],industry:['应用领域','/applications/'],applications:['应用领域','/applications/'],brand:['品牌资源','/brand/'],news:['新闻中心','/news/'],quality:['品质与交付','/quality/'],contact:['联系询价','/contact/']};
-const enMap={brand:['Brands','/en/brand/'],category:['Products','/en/products/'],feature:['Products','/en/products/'],industry:['Applications','/en/applications/'],products:['Products','/en/products/'],applications:['Applications','/en/applications/'],quality:['Quality','/en/quality/'],contact:['Contact','/en/contact/']};
+const enMap={news:['News','/en/news/'],brand:['Brands','/en/brand/'],category:['Products','/en/products/'],feature:['Products','/en/products/'],industry:['Applications','/en/applications/'],products:['Products','/en/products/'],applications:['Applications','/en/applications/'],quality:['Quality','/en/quality/'],contact:['Contact','/en/contact/']};
 const seg=path.split('/').filter(Boolean).slice(en?1:0);
 const crumbs=[[en?'Home':'首页',en?'/en/':'/']];
 const sec=(en?enMap:map)[seg[0]];
 if(sec){crumbs.push(sec);if(seg.length>1||['category','industry','feature'].includes(seg[0]))crumbs.push([title.split(/[_：|]/)[0],path])}
 const org={'@context':'https://schema.org','@type':'Organization',name:site.name,url:'https://tuofuxcl.com/',logo:'https://tuofuxcl.com/logo.svg',email:site.mail,telephone:'+86-'+site.tel};
 const bc={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:'https://tuofuxcl.com'+u}))};
-const zhPath=en?path.slice(3):path,pair=!solo&&/^\/($|(products|applications|quality|contact|brand|category|industry|feature)\/)/.test(zhPath)&&!zhPath.startsWith('/404');
+const zhPath=en?path.slice(3):path,pair=!solo&&/^\/($|(products|applications|quality|contact|brand|category|industry|feature|news)\/)/.test(zhPath)&&!zhPath.startsWith('/404');
 ---
 <!doctype html><html lang={en?'en':'zh-CN'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content={desc}><link rel="canonical" href={new URL(path,Astro.site)}>
